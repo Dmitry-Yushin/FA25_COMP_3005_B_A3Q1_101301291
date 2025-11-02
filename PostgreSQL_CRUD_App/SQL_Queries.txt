@@ -1,0 +1,45 @@
+
+	initializeTable() Method SQL Query:
+
+DROP TABLE IF EXISTS students;
+
+CREATE TABLE students (
+student_id SERIAL PRIMARY KEY,
+first_name VARCHAR(255) NOT NULL,
+last_name VARCHAR(255) NOT NULL,
+email VARCHAR(255) NOT NULL UNIQUE,
+enrollment_date DATE
+);
+
+INSERT INTO students (first_name, last_name, email, enrollment_date) VALUES
+('John', 'Doe', 'john.doe@example.com', '2023-09-01'),
+('Jane', 'Smith', 'jane.smith@example.com', '2023-09-01'),
+('Jim', 'Beam', 'jim.beam@example.com', '2023-09-02');
+
+
+
+	getAllStudents() Method SQL Query:
+
+SELECT * FROM students;
+
+
+
+	addStudent(first_name, last_name, email, enrollment_date) Method SQL Query:
+
+INSERT INTO students (first_name, last_name, email, enrollment_date) VALUES
+('<first_name>', '<last_name>', '<email>', '<entollment_date>');
+
+
+
+	updateStudentEmail(student_id, new_email) Method SQL Query:
+
+UPDATE students
+SET email = '<new_email>'
+WHERE student_id = <student_id>;
+
+
+
+	deleteStudent(student_id) Method SQL Query:
+
+DELETE FROM students
+WHERE student_id = <student_id>;
